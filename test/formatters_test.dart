@@ -11,7 +11,10 @@ void main() {
   group('CnicInputFormatter', () {
     const formatter = CnicInputFormatter();
 
-    test('formats pasted 13-digit CNIC and truncates extra digits', () {
+    test('formats partial 6-to-12 digit CNIC and pasted 13-digit CNIC', () {
+      final partial = formatter.formatEditUpdate(_val(''), _val('3520212345'));
+      expect(partial.text, '35202-12345');
+
       final res = formatter.formatEditUpdate(
         _val(''),
         _val('3520212345671999'),
@@ -72,6 +75,9 @@ void main() {
 
       final res3 = formatter.formatEditUpdate(_val(''), _val('3451234567'));
       expect(res3.text, '+92 345 1234567');
+
+      final partial = formatter.formatEditUpdate(_val(''), _val('92300'));
+      expect(partial.text, '+92 300');
     });
   });
 
@@ -105,13 +111,21 @@ void main() {
       expect(emptyRes.text, '');
     });
 
-    test('respects symbol prefix and allowDecimals: false', () {
+    test('respects symbol prefix, maxIntegerDigits, and allowDecimals: false',
+        () {
       const symFormatter = PkrCurrencyInputFormatter(
         symbol: 'Rs. ',
         allowDecimals: false,
       );
       final res = symFormatter.formatEditUpdate(_val(''), _val('150000.99'));
       expect(res.text, 'Rs. 1,50,00,099');
+
+      final overflow = formatter.formatEditUpdate(
+        _val('12,34,56,78,90,12'),
+        _val('12,34,56,78,90,123'),
+      );
+      expect(overflow.text, '1,23,45,67,89,012');
+      expect(overflow.selection.baseOffset, 17);
     });
   });
 

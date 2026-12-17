@@ -4,10 +4,13 @@ import 'package:pak_core_utils/pak_core_utils.dart';
 void main() {
   group('ValidationResult', () {
     test('equality, hashCode, and toString work for valid and invalid', () {
-      const a = ValidationResult.valid('ok');
-      const b = ValidationResult.valid('ok');
+      final a = ValidationResult.valid(String.fromCharCode(65));
+      const b = ValidationResult.valid('A');
       const c = ValidationResult<String>.invalid('bad', errorCode: 'ERR');
-      const d = ValidationResult<String>.invalid('bad', errorCode: 'ERR');
+      final d = ValidationResult<String>.invalid(
+        '${String.fromCharCode(98)}ad',
+        errorCode: 'ERR',
+      );
 
       expect(a, equals(b));
       expect(a.hashCode, equals(b.hashCode));
@@ -177,6 +180,14 @@ void main() {
       expect(lahore.data!.region, PostalRegion.punjab);
       expect(lahore.data!.majorCity, 'Lahore');
       expect(lahore.data.toString(), contains('Lahore'));
+
+      const lahoreConst = PostalCodeInfo(
+        code: '54000',
+        region: PostalRegion.punjab,
+        majorCity: 'Lahore',
+      );
+      expect(lahore.data, equals(lahoreConst));
+      expect(lahore.data.hashCode, equals(lahoreConst.hashCode));
 
       expect(
         PostalCodeValidator.validate('44000').data!.region,

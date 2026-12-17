@@ -33,8 +33,11 @@ void main() {
       expect(first.toString(), contains('+923001234567'));
     });
 
-    test('detects all Pakistani telecom operators accurately', () {
+    test('detects all Pakistani telecom operators and input formats', () {
       expect(TelecomDetector.detect('03001234567'), TelecomOperator.jazz);
+      expect(TelecomDetector.detect('00923001234567'), TelecomOperator.jazz);
+      expect(TelecomDetector.detect('923001234567'), TelecomOperator.jazz);
+      expect(TelecomDetector.detect('3001234567'), TelecomOperator.jazz);
       expect(TelecomDetector.detect('03211234567'), TelecomOperator.jazz);
       expect(TelecomDetector.detect('03121234567'), TelecomOperator.zong);
       expect(TelecomDetector.detect('03451234567'), TelecomOperator.telenor);

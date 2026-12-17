@@ -15,6 +15,10 @@ void main() {
         'Rs. 9,99,99,99,99,999.99',
       );
       expect(PkrFormatter.format(-500000), '-Rs. 5,00,000');
+      expect(PkrFormatter.format('-0.50'), '-Rs. 0.50');
+      expect(PkrFormatter.format('+1500'), 'Rs. 1,500');
+      expect(PkrFormatter.format(1500, decimalDigits: 0), 'Rs. 1,500');
+      expect(PkrFormatter.format('10.1234', decimalDigits: 2), 'Rs. 10.12');
       expect(PkrFormatter.format(-0), 'Rs. 0');
       expect(PkrFormatter.format(1234.5, symbol: 'PKR '), 'PKR 1,234.50');
       expect(
@@ -85,6 +89,14 @@ void main() {
       expect(
         PkrToWords.convert('1250.50'),
         'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
+      );
+      expect(
+        PkrToWords.convert(1250.5),
+        'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
+      );
+      expect(
+        PkrToWords.convert('+1500'),
+        'One Thousand Five Hundred Rupees Only',
       );
       expect(
         PkrToWords.convert('0.75'),
