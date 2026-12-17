@@ -1,0 +1,21 @@
+name: pak_core_utils_example
+description: Example Flutter app demonstrating pak_core_utils validators, formatters, telecom detection, and PKR-to-words.
+publish_to: none
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pak_core_utils:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
