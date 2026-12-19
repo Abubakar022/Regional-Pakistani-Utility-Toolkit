@@ -342,7 +342,7 @@ abstract final class PkrToWords {
   }
 
   static ValidationResult<({bool isNegative, BigInt rupees, int paisa})>
-      _parseAmount(Object amount) {
+  _parseAmount(Object amount) {
     String raw;
     if (amount is int || amount is BigInt) {
       raw = amount.toString();

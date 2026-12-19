@@ -23,14 +23,16 @@ abstract final class PkrFormatter {
   }) {
     final parsed = _parseAmount(amount, decimalDigits: decimalDigits);
     final grouped = _groupSouthAsian(parsed.integerPart);
-    final sign = parsed.isNegative &&
+    final sign =
+        parsed.isNegative &&
             (parsed.integerPart != '0' ||
                 parsed.fractionalPart != '0' * decimalDigits)
         ? '-'
         : '';
 
-    final hasNonZeroFraction =
-        parsed.fractionalPart.replaceAll('0', '').isNotEmpty;
+    final hasNonZeroFraction = parsed.fractionalPart
+        .replaceAll('0', '')
+        .isNotEmpty;
     final showFraction =
         decimalDigits > 0 && (showDecimalsWhenZero || hasNonZeroFraction);
 
@@ -94,10 +96,7 @@ abstract final class PkrFormatter {
   }
 
   static ({bool isNegative, String integerPart, String fractionalPart})
-      _parseAmount(
-    Object amount, {
-    required int decimalDigits,
-  }) {
+  _parseAmount(Object amount, {required int decimalDigits}) {
     String raw;
     if (amount is int || amount is BigInt) {
       raw = amount.toString();

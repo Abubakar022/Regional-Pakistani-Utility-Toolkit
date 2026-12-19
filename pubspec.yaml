@@ -1,9 +1,8 @@
 name: pak_core_utils
 description: >-
-  Zero-dependency Pakistani & South Asian fintech utility toolkit: CNIC, NTN,
-  IBAN, phone & postal validators, cursor-safe formatters, telecom detection,
-  and PKR currency-to-words (English & Roman Urdu).
-version: 1.0.0
+  Zero-dependency Pakistani fintech toolkit: CNIC, NTN, IBAN, phone & postal
+  validators, cursor-safe formatters, telecom detection, and PKR-to-words.
+version: 1.0.1
 repository: https://github.com/Abubakar022/Regional-Pakistani-Utility-Toolkit
 issue_tracker: https://github.com/Abubakar022/Regional-Pakistani-Utility-Toolkit/issues
 

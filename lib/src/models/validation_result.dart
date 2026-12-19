@@ -27,16 +27,14 @@ final class ValidationResult<T> {
 
   /// Creates a successful [ValidationResult] wrapping [data].
   const ValidationResult.valid(this.data)
-      : isValid = true,
-        errorMessage = null,
-        errorCode = null;
+    : isValid = true,
+      errorMessage = null,
+      errorCode = null;
 
   /// Creates a failed [ValidationResult] with an [errorMessage] and optional [errorCode].
-  const ValidationResult.invalid(
-    this.errorMessage, {
-    this.errorCode,
-  })  : isValid = false,
-        data = null;
+  const ValidationResult.invalid(this.errorMessage, {this.errorCode})
+    : isValid = false,
+      data = null;
 
   @override
   bool operator ==(Object other) =>

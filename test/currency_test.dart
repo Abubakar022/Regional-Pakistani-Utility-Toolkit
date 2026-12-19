@@ -47,75 +47,62 @@ void main() {
   group('PkrToWords', () {
     test('converts zero, single rupee, and basic integers in English', () {
       expect(PkrToWords.convert(0), 'Zero Rupees Only');
-      expect(
-        PkrToWords.convert(0, includeOnlySuffix: false),
-        'Zero Rupees',
-      );
+      expect(PkrToWords.convert(0, includeOnlySuffix: false), 'Zero Rupees');
       expect(PkrToWords.convert(1), 'One Rupee Only');
       expect(PkrToWords.convert(19), 'Nineteen Rupees Only');
       expect(PkrToWords.convert(42), 'Forty-Two Rupees Only');
-      expect(
-        PkrToWords.convert(105),
-        'One Hundred Five Rupees Only',
-      );
-      expect(
-        PkrToWords.convert(150000),
-        'One Lakh Fifty Thousand Rupees Only',
-      );
+      expect(PkrToWords.convert(105), 'One Hundred Five Rupees Only');
+      expect(PkrToWords.convert(150000), 'One Lakh Fifty Thousand Rupees Only');
       expect(
         PkrToWords.convert(12345678),
         'One Crore Twenty-Three Lakh Forty-Five Thousand Six Hundred Seventy-Eight Rupees Only',
       );
     });
 
-    test('converts up to 99 Arab and 999,999,999,999 without precision loss',
-        () {
-      expect(
-        PkrToWords.convert('99000000000'),
-        'Ninety-Nine Arab Rupees Only',
-      );
-      expect(
-        PkrToWords.convert('999999999999'),
-        'Nine Hundred Ninety-Nine Arab Ninety-Nine Crore Ninety-Nine Lakh '
-        'Ninety-Nine Thousand Nine Hundred Ninety-Nine Rupees Only',
-      );
-      expect(
-        PkrToWords.convert(BigInt.parse('10000000000')),
-        'Ten Arab Rupees Only',
-      );
-    });
+    test(
+      'converts up to 99 Arab and 999,999,999,999 without precision loss',
+      () {
+        expect(
+          PkrToWords.convert('99000000000'),
+          'Ninety-Nine Arab Rupees Only',
+        );
+        expect(
+          PkrToWords.convert('999999999999'),
+          'Nine Hundred Ninety-Nine Arab Ninety-Nine Crore Ninety-Nine Lakh '
+          'Ninety-Nine Thousand Nine Hundred Ninety-Nine Rupees Only',
+        );
+        expect(
+          PkrToWords.convert(BigInt.parse('10000000000')),
+          'Ten Arab Rupees Only',
+        );
+      },
+    );
 
-    test('handles Paisa decimals, rounding, and negative values in English', () {
-      expect(
-        PkrToWords.convert('1250.50'),
-        'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
-      );
-      expect(
-        PkrToWords.convert(1250.5),
-        'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
-      );
-      expect(
-        PkrToWords.convert('+1500'),
-        'One Thousand Five Hundred Rupees Only',
-      );
-      expect(
-        PkrToWords.convert('0.75'),
-        'Seventy-Five Paisa Only',
-      );
-      expect(
-        PkrToWords.convert('1.5'),
-        'One Rupee and Fifty Paisa Only',
-      );
-      expect(
-        PkrToWords.convert('99.996'),
-        'One Hundred Rupees Only',
-      );
-      expect(
-        PkrToWords.convert('-500.25'),
-        'Negative Five Hundred Rupees and Twenty-Five Paisa Only',
-      );
-      expect(PkrToWords.convert('-0.00'), 'Zero Rupees Only');
-    });
+    test(
+      'handles Paisa decimals, rounding, and negative values in English',
+      () {
+        expect(
+          PkrToWords.convert('1250.50'),
+          'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
+        );
+        expect(
+          PkrToWords.convert(1250.5),
+          'One Thousand Two Hundred Fifty Rupees and Fifty Paisa Only',
+        );
+        expect(
+          PkrToWords.convert('+1500'),
+          'One Thousand Five Hundred Rupees Only',
+        );
+        expect(PkrToWords.convert('0.75'), 'Seventy-Five Paisa Only');
+        expect(PkrToWords.convert('1.5'), 'One Rupee and Fifty Paisa Only');
+        expect(PkrToWords.convert('99.996'), 'One Hundred Rupees Only');
+        expect(
+          PkrToWords.convert('-500.25'),
+          'Negative Five Hundred Rupees and Twenty-Five Paisa Only',
+        );
+        expect(PkrToWords.convert('-0.00'), 'Zero Rupees Only');
+      },
+    );
 
     test('converts numbers in Roman Urdu accurately', () {
       expect(
@@ -158,10 +145,7 @@ void main() {
         PkrToWords.tryConvert(double.infinity).errorCode,
         'AMOUNT_NOT_FINITE',
       );
-      expect(
-        PkrToWords.tryConvert(Object()).errorCode,
-        'AMOUNT_INVALID_TYPE',
-      );
+      expect(PkrToWords.tryConvert(Object()).errorCode, 'AMOUNT_INVALID_TYPE');
       expect(() => PkrToWords.convert('bad'), throwsArgumentError);
     });
   });

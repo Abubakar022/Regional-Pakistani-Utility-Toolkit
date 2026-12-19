@@ -3,35 +3,37 @@ import 'package:pak_core_utils/pak_core_utils.dart';
 
 void main() {
   group('PhoneValidator & TelecomDetector', () {
-    test('supports +92, 0092, 03, and 3 formats and normalizes consistently',
-        () {
-      const inputs = [
-        '+923001234567',
-        '+92 300-1234567',
-        '00923001234567',
-        '03001234567',
-        '0300-1234567',
-        '3001234567',
-      ];
+    test(
+      'supports +92, 0092, 03, and 3 formats and normalizes consistently',
+      () {
+        const inputs = [
+          '+923001234567',
+          '+92 300-1234567',
+          '00923001234567',
+          '03001234567',
+          '0300-1234567',
+          '3001234567',
+        ];
 
-      PhoneInfo? first;
-      for (final input in inputs) {
-        final result = PhoneValidator.validate(input);
-        expect(result.isValid, isTrue, reason: 'Failed for $input');
-        final info = result.data!;
-        expect(info.nationalDigits, '3001234567');
-        expect(info.localFormat, '03001234567');
-        expect(info.localDashedFormat, '0300-1234567');
-        expect(info.e164Format, '+923001234567');
-        expect(info.internationalFormat, '+92 300 1234567');
-        expect(info.prefix, '0300');
-        expect(info.operator, TelecomOperator.jazz);
-        first ??= info;
-        expect(info, equals(first));
-        expect(info.hashCode, equals(first.hashCode));
-      }
-      expect(first.toString(), contains('+923001234567'));
-    });
+        PhoneInfo? first;
+        for (final input in inputs) {
+          final result = PhoneValidator.validate(input);
+          expect(result.isValid, isTrue, reason: 'Failed for $input');
+          final info = result.data!;
+          expect(info.nationalDigits, '3001234567');
+          expect(info.localFormat, '03001234567');
+          expect(info.localDashedFormat, '0300-1234567');
+          expect(info.e164Format, '+923001234567');
+          expect(info.internationalFormat, '+92 300 1234567');
+          expect(info.prefix, '0300');
+          expect(info.operator, TelecomOperator.jazz);
+          first ??= info;
+          expect(info, equals(first));
+          expect(info.hashCode, equals(first.hashCode));
+        }
+        expect(first.toString(), contains('+923001234567'));
+      },
+    );
 
     test('detects all Pakistani telecom operators and input formats', () {
       expect(TelecomDetector.detect('03001234567'), TelecomOperator.jazz);
@@ -86,8 +88,10 @@ void main() {
         isFalse,
       );
       expect(
-        PhoneValidator.validate('03991234567', requireKnownOperator: true)
-            .errorCode,
+        PhoneValidator.validate(
+          '03991234567',
+          requireKnownOperator: true,
+        ).errorCode,
         'PHONE_UNKNOWN_OPERATOR',
       );
 

@@ -14,8 +14,7 @@ import '../models/validation_result.dart';
 /// }
 /// ```
 abstract final class IbanValidator {
-  static final RegExp _pkIbanPattern =
-      RegExp(r'^PK\d{2}[A-Z]{4}[A-Z0-9]{16}$');
+  static final RegExp _pkIbanPattern = RegExp(r'^PK\d{2}[A-Z]{4}[A-Z0-9]{16}$');
 
   /// Mapping of 4-letter Pakistani IBAN bank codes to institution names.
   static const Map<String, String> knownBanks = {

@@ -103,10 +103,7 @@ abstract final class PhoneValidator {
   }
 
   /// Returns `true` if [input] is a valid Pakistani mobile number.
-  static bool isValid(
-    String input, {
-    bool requireKnownOperator = false,
-  }) =>
+  static bool isValid(String input, {bool requireKnownOperator = false}) =>
       validate(input, requireKnownOperator: requireKnownOperator).isValid;
 
   /// Normalizes a valid [input] to E.164 format (`+923XXXXXXXXX`), or returns

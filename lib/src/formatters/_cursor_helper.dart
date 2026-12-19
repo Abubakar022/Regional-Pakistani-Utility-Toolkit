@@ -32,7 +32,8 @@ TextEditingValue applyMaskedFormat({
       oldValue.text.length - newValue.text.length == 1 &&
       newRaw == oldRaw &&
       rawCursorIndex > 0) {
-    newRaw = newRaw.substring(0, rawCursorIndex - 1) +
+    newRaw =
+        newRaw.substring(0, rawCursorIndex - 1) +
         newRaw.substring(rawCursorIndex);
     rawCursorIndex -= 1;
   }

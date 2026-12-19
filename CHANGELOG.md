@@ -1,3 +1,9 @@
+## 1.0.1
+
+- Shortened `pubspec.yaml` `description` to comply with pub.dev's 60–180 character guideline.
+- Verified `repository` and `issue_tracker` URLs in `pubspec.yaml`.
+- Applied `dart format .` across all Dart files to resolve formatting checks.
+
 ## 1.0.0
 
 - **Validators & Structured Results:** Added `CnicValidator`, `PhoneValidator`, `IbanValidator` (ISO 13616 MOD-97-10), `NtnValidator`, and `PostalCodeValidator`, all returning immutable `ValidationResult<T>` objects without throwing exceptions.

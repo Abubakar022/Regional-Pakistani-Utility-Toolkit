@@ -30,9 +30,7 @@ final class PhoneInputFormatter extends TextInputFormatter {
   final PhoneInputFormatMode mode;
 
   /// Creates a [PhoneInputFormatter] with the given [mode].
-  const PhoneInputFormatter({
-    this.mode = PhoneInputFormatMode.local,
-  });
+  const PhoneInputFormatter({this.mode = PhoneInputFormatMode.local});
 
   @override
   TextEditingValue formatEditUpdate(

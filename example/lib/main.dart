@@ -38,8 +38,9 @@ class DemoHomePage extends StatefulWidget {
 class _DemoHomePageState extends State<DemoHomePage> {
   final _cnicController = TextEditingController(text: '35202-1234567-1');
   final _phoneController = TextEditingController(text: '0300-1234567');
-  final _ibanController =
-      TextEditingController(text: 'PK36 SCBL 0000 0011 2345 6702');
+  final _ibanController = TextEditingController(
+    text: 'PK36 SCBL 0000 0011 2345 6702',
+  );
   final _amountController = TextEditingController(text: '1,50,000.50');
 
   PkrWordLanguage _language = PkrWordLanguage.english;
@@ -70,9 +71,7 @@ class _DemoHomePageState extends State<DemoHomePage> {
         : PkrToWords.tryConvert(rawAmount, language: _language);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('pak_core_utils Demo'),
-      ),
+      appBar: AppBar(title: const Text('pak_core_utils Demo')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -105,7 +104,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
                 else
                   Text(
                     cnicResult.errorMessage ?? 'Invalid CNIC',
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
               ],
             ),
@@ -126,8 +127,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
                     suffixIcon: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Chip(
-                        backgroundColor:
-                            _parseHexColor(detectedOperator.brandColorHex),
+                        backgroundColor: _parseHexColor(
+                          detectedOperator.brandColorHex,
+                        ),
                         label: Text(
                           detectedOperator.displayName,
                           style: const TextStyle(color: Colors.white),
@@ -146,7 +148,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
                 else
                   Text(
                     phoneResult.errorMessage ?? 'Invalid Phone',
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
               ],
             ),
@@ -176,7 +180,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
                 else
                   Text(
                     ibanResult.errorMessage ?? 'Invalid IBAN',
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
               ],
             ),
@@ -189,8 +195,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
               children: [
                 TextField(
                   controller: _amountController,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   inputFormatters: const [PkrCurrencyInputFormatter()],
                   decoration: const InputDecoration(
                     labelText: 'Amount (PKR)',
@@ -228,7 +235,9 @@ class _DemoHomePageState extends State<DemoHomePage> {
                 ] else if (wordsResult != null)
                   Text(
                     wordsResult.errorMessage ?? 'Invalid amount',
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
               ],
             ),

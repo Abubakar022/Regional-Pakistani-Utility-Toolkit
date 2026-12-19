@@ -65,11 +65,7 @@ abstract final class PostalCodeValidator {
     final majorCity = _majorCityByPrefix2[trimmed.substring(0, 2)];
 
     return ValidationResult.valid(
-      PostalCodeInfo(
-        code: trimmed,
-        region: region,
-        majorCity: majorCity,
-      ),
+      PostalCodeInfo(code: trimmed, region: region, majorCity: majorCity),
     );
   }
 
